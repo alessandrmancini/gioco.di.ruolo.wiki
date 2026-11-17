@@ -47,6 +47,7 @@ classDiagram
 
 # Servizi
 | Classe | Responsabilità|
+|---|---|
 |GameInitializationService|Crea una nuova partita: giocatori, mappa, eserciti iniziali, nemici dei bot|
 |GameSetUpService|Crea giocatori, territori, città e nodi con id univoci|
 |MapSetUpService|Costruisce i nodi e i collegamenti a partire da `MapDefinition` e vi colloca le città|
