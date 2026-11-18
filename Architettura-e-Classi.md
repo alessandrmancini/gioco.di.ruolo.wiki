@@ -66,7 +66,7 @@ classDiagram
 |IdGenerator|Id univoci per tipo di entità; dopo un caricamento si riallinea agli id già presenti|
 |UnitFactory|Creazione delle unità con le statistiche del leader|
 |GameInfo, Tutorial|Testi della legenda, dei leader e del tutorial|
-|BotTurnService,BotDecisionService, NemiciService, StrategiaLeader, LeaderStrategy, StratgiaBase, Strategia|Intelligenza dei bot|
+|BotTurnService,BotDecisionService, NemiciService, StrategiaLeader, LeaderStrategy, StratgiaBase, Strategia*|Intelligenza dei bot|
 
 # Vista e controller
 
@@ -92,3 +92,10 @@ classDiagram
 - `mappa_bianco_nero.png`: sfondo
 - `regioni_id.png`: in ogni pixel il canale rosso contiene il numero della città a cui appartiene; serve per colorare le regioni
 - `leaders*.png`: ritratti dei leader
+
+# Documentazione del codice
+Le classi e i metodi principali sono commentati in Javadoc e si leggono direttamente nell'IDE.
+La documentazione HTML si genera con: 
+```bash
+./gradlew javadoc      # risultato in build/docs/javadoc/index.html
+```
