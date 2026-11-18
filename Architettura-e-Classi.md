@@ -46,6 +46,7 @@ classDiagram
 |Enum| LeaderType, CityType, CityLevel, CitySpecialization, UnitType, PlayerKind, VictoryMode, EntityType|
 
 # Servizi
+
 | Classe | Responsabilità|
 |---|---|
 |GameInitializationService|Crea una nuova partita: giocatori, mappa, eserciti iniziali, nemici dei bot|
@@ -54,5 +55,40 @@ classDiagram
 |TurnService|Passaggio del turno: sblocco eserciti, ribellioni, oro, limite di round|
 |MovementService|Movimento degli eserciti, battaglia, ritirata, conquista, annullamento dell'ultimo spostamento|
 |BattleService|Calcolo della battaglia: bonus, dadi, perdite|
+|DiceService(DiceRoller)|Tiro del dado con le tabelle dei leader|
+|ConquestService|Passaggio di una città a un altro giocatore, abbandono per ribellione, fondazione di una città|
+|ConstructionService|Miglioramento e specializzazione delle città|
+|RecruitmentService|Reclutamento delle unità e calcolo dei costi|
+|ArmyService|Creazione e distruzione degli eserciti|
+|RibellioneService|Probabilità, avvio e risoluzione delle ribellioni|
+|PunteggioService|Punti e classifica della modalità a punti|
+|EsitoPartitaService|Quando finisce la partita e chi ha vinto|
+|IdGenerator|Id univoci per tipo di entità; dopo un caricamento si riallinea agli id già presenti|
+|UnitFactory|Creazione delle unità con le statistiche del leader|
+|GameInfo, Tutorial|Testi della legenda, dei leader e del tutorial|
+|BotTurnService,BotDecisionService, NemiciService, StrategiaLeader, LeaderStrategy, StratgiaBase, Strategia|Intelligenza dei bot|
 
+# Vista e controller
 
+|File|Ruolo|
+|---|---|
+|Launcher|main: avvia l'applicazione|
+|RpgApplication|Carica `game-view.fxml` e `game.css` e apre la finestra|
+|game-view.fxml|Layout: barra in alto, mappa al centro, pannello laterale, log in basso, schermata di nuova partita sovrapposta|
+|GameController|Controller FXML della schermata di gioco: riceve i click, chiama i servizi e aggiorna pulsanti e etichette|
+|ServiziPartita|Crea e collega tutti i servizi. Se ne crea uno nuovo per ogni partita|
+|ImpostazionePartitaView|Schermata "Nuova partita": numero di umani, leader di ciascuno, modalità di vittoria|
+|EsecutoreTurniBot|Fa giocare i bot un'azione alla volta, con pausa e animazione; avvisa il controller tramite l'interfaccia `Ascoltatore`|
+|GestoreSalvataggi|Finestra di scelta del file e chiamata al `PartitaRepository` per salvare o caricare|
+|PannelloGiocatori| Elenco dei giocatori nel pannello laterale|
+|RegistroPartita| Log testuale della partita (messaggi, eventi, inizio di ogni round)|
+|Dialoghi|Finestre secondarie: tutorial, legenda, fine partita, giocatore eliminato|
+|ConvertitoriTesto|Come mostrare leader, modalità ed enum nelle ComboBox|
+|MapView|Disegna la mappa: sfondo, regioni colorate per proprietario (l'immagine viene ricalcolata solo quando una città cambia proprietario), nodi, collegamenti, città ed eserciti; zoom, evidenziazione delle mosse possibili e animazione degli spostamenti|
+
+# Risorse
+(in src/main/resources/...)
+- `mappa.txt`: grafo della mappa
+- `mappa_bianco_nero.png`: sfondo
+- `regioni_id.png`: in ogni pixel il canale rosso contiene il numero della città a cui appartiene; serve per colorare le regioni
+- `leaders*.png`: ritratti dei leader
