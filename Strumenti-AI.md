@@ -23,6 +23,7 @@ Durante lo sviluppo del progetto ho usato strumenti di intelligenza artificiale 
 
 # Architettura
 - Divisione di `GameController`, che era diventato troppo grande, in classi con una sola responsabilità:
+
 |Classe|Responabilità|
 |---|---|
 |ServiziPartita|Crea e collega tutti i servizi|
@@ -33,6 +34,7 @@ Durante lo sviluppo del progetto ho usato strumenti di intelligenza artificiale 
 |RegistroPartita|Registro testuale della partita|
 |Dialoghi|Finestre secondarie (tutorial, legenda, fine partita)|
 |ConvertitoriTesto|Testo mostrato nelle ComboBox|
+
 - Principi SOLID applicati
 
 # Documentazione 
