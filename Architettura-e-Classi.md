@@ -1,4 +1,4 @@
-Tutto il codice si trova nel modulo `it.unica.cs.mpgc.rpg125715`, è organizzato in 4 strati:
+Tutto il codice si trova nel modulo `it.unicam.cs.mpgc.rpg125715`, è organizzato in 4 strati:
 
 - Vista (JavaFX) --> RpgApplication · GameController · MapView · game-view.fxml · game.css
 - Servizi (regole) --> TurnService · MovementService · BattleService · ...        
