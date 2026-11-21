@@ -12,6 +12,8 @@ Partecipano sempre 8 fazioni storiche, ognuna guidata da un leader con un'abilit
 | Architettura e classi | Organizzazione del codice: modello, servizi, vista e controller |
 | Bot e strategie | Come decidono i bot e le strategie dei singoli leader |
 | Persistenza | Salvataggio e caricamento delle partite e caricamento della mappa |
+|Test|Descrizione dei test|
+|Strumenti AI|Dichiarazione di uso|
 
 ## Avvio rapido
 
