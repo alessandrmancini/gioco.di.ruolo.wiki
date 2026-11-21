@@ -7,7 +7,7 @@ Durante lo sviluppo del progetto ho usato strumenti di intelligenza artificiale 
 |Ottimizzazione delle classi|Pulizia del codice, prestazioni e correzione dei bug|
 |Architettura|Divisione delle responsabilità secondo i principi SOLID|
 |Documentazione (Javadoc)|Commenti delle classi e dei metodi e wiki|
-|Test| Supervisione nella creazione e generazione dei metodi più semplici
+|Test| Supervisione nella creazione e generazione dei metodi più semplici|
 
 # Mappa
 - Immagine di sfondo della mappa (`mappa_bianco_nero.png`)
