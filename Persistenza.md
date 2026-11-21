@@ -6,7 +6,7 @@ Il gioco legge e scrive due tipi di dati:
 
 ## Interfaccia `PartitaRepository`
 il resto del fioco dipende solo da questa interfaccia:
-```bash
+```java
 public interface PartitaRepository {
     void salva(Game game, Path file) throws IOException;
     Game carica(Path file) throws IOException;
@@ -36,13 +36,13 @@ Basta quindi salvare l'oggetto `Game`: vengono salvati con lui tutti gli oggetti
 # Caricamento della mappa: `MapDefinition`
 La mappa è nel file di testo `mappa.txt`.
 ## Formato del txt:
-```bash
+```java
 # commento
 N <id> <x> <y> [nome città]     # nodo, con coordinate in pixel sull'immagine della mappa
 E <id1> <id2>                   # collegamento (in entrambe le direzioni)
 ```
 ### esempio:
-```bash
+```java
 N 4 253 329 Roma
 N 8 261 289 Vienna
 E 4 8
