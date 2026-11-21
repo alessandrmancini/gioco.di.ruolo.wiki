@@ -40,7 +40,7 @@ classDiagram
 |City | Città: livello, specializzazione, proprietario, eventuale ribellione, ex proprietario|
 |Location | Nodo della mappa: coordinate, nodi adiacenti, città (facoltativa), al massimo 2 eserciti|
 |Army | Esercito: proprietario, posizione, unità, se può ancora muovere|
-|Unit| Unità: tipo, attacco, difesa, costo|
+|Unit| Unità: tipo, attacco, difesa|
 |Ribellione| Conta i turni di ribellione di una città|
 |BattleResult| Risultato di una battaglia: tiri, totali, perdite, vincitore|
 |Enum| LeaderType, CityType, CityLevel, CitySpecialization, UnitType, PlayerKind, VictoryMode, EntityType|
@@ -51,7 +51,7 @@ classDiagram
 |---|---|
 |GameInitializationService|Crea una nuova partita: giocatori, mappa, eserciti iniziali, nemici dei bot|
 |GameSetUpService|Crea giocatori, territori, città e nodi con id univoci|
-|MapSetUpService|Costruisce i nodi e i collegamenti a partire da `MapDefinition` e vi colloca le città|
+|MapSetupService|Costruisce i nodi e i collegamenti a partire da `MapDefinition` e vi colloca le città|
 |TurnService|Passaggio del turno: sblocco eserciti, ribellioni, oro, limite di round|
 |MovementService|Movimento degli eserciti, battaglia, ritirata, conquista, annullamento dell'ultimo spostamento|
 |BattleService|Calcolo della battaglia: bonus, dadi, perdite|
@@ -66,7 +66,7 @@ classDiagram
 |IdGenerator|Id univoci per tipo di entità; dopo un caricamento si riallinea agli id già presenti|
 |UnitFactory|Creazione delle unità con le statistiche del leader|
 |GameInfo, Tutorial|Testi della legenda, dei leader e del tutorial|
-|BotTurnService,BotDecisionService, NemiciService, StrategiaLeader, LeaderStrategy, StratgiaBase, Strategia*|Intelligenza dei bot|
+|BotTurnService,BotDecisionService, NemiciService, StrategiaLeader, LeaderStrategy, StrategiaBase, Strategia*|Intelligenza dei bot|
 
 # Vista e controller
 
@@ -91,7 +91,7 @@ classDiagram
 - `mappa.txt`: grafo della mappa
 - `mappa_bianco_nero.png`: sfondo
 - `regioni_id.png`: in ogni pixel il canale rosso contiene il numero della città a cui appartiene; serve per colorare le regioni
-- `leaders*.png`: ritratti dei leader
+- `leaders/*.png`: ritratti dei leader
 
 # Documentazione del codice
 Le classi e i metodi principali sono commentati in Javadoc e si leggono direttamente nell'IDE.
